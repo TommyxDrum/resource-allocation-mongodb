@@ -13,12 +13,14 @@ public class AccountUserDetailService implements UserDetailsService {
 
     private final UserAccountRepository userAccountRepository;
 
-    public AccountUserDetailService(UserAccountRepository userAccountRepository) {
+    public AccountUserDetailService(
+            UserAccountRepository userAccountRepository) {
         this.userAccountRepository = userAccountRepository;
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
 
         UserAccount account = userAccountRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Account non trovato"));

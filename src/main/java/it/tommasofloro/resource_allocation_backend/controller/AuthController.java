@@ -39,5 +39,4 @@ public class AuthController {
         String accessToken = jwtTokenService.issuerToken(authenticated);
         return new LoginResponse(accessToken);
     }
-
 }

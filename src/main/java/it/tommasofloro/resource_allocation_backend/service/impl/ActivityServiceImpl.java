@@ -8,6 +8,8 @@ import it.tommasofloro.resource_allocation_backend.repository.ActivitiesReposito
 import it.tommasofloro.resource_allocation_backend.service.ActivityService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,5 +52,33 @@ public class ActivityServiceImpl implements ActivityService {
         return activities.stream()
                 .map(activityMapper::toResponse)
                 .toList();
+    }
+
+    @Override
+    @LogExecution
+    public Page<ActivityResponse> search(
+            String code, String name, Pageable pageable) {
+
+        Page<Activity> activities;
+
+        if ((code == null || code.isBlank()) && (name == null || name.isBlank())) {
+
+            activities = activitiesRepository.findAll(pageable);
+
+        } else if (name == null || name.isBlank()) {
+
+            activities = activitiesRepository.findByCodeIgnoreCase(code.strip(), pageable);
+
+        } else if (code == null || code.isBlank()) {
+
+            activities = activitiesRepository.findByNameContainingIgnoreCase(name.strip(), pageable);
+
+        } else {
+
+            activities = activitiesRepository.findByCodeIgnoreCaseAndNameContainingIgnoreCase(
+                    code.strip(), name.strip(), pageable);
+        }
+
+        return activities.map(activityMapper::toResponse);
     }
 }
