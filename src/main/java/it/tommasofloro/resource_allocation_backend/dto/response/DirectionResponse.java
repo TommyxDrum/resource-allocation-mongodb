@@ -1,7 +1,7 @@
 package it.tommasofloro.resource_allocation_backend.dto.response;
 
 public record DirectionResponse(
-        Long id,
+        String id,
         String code,
         String name
     ) {
