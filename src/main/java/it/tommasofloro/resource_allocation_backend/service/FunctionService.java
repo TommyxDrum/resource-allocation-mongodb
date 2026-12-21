@@ -9,5 +9,5 @@ public interface FunctionService {
 
     List<FunctionResponse> findAll();
 
-    List<FunctionResponse> findByDirectionId(Long directionId);
+    List<FunctionResponse> findByDirectionId(String directionId);
 }

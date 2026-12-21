@@ -4,6 +4,7 @@ import it.tommasofloro.resource_allocation_backend.aop.annotation.LogExecution;
 import it.tommasofloro.resource_allocation_backend.dto.response.FunctionResponse;
 import it.tommasofloro.resource_allocation_backend.mapper.FunctionMapper;
 import it.tommasofloro.resource_allocation_backend.repository.FunctionRepository;
+import it.tommasofloro.resource_allocation_backend.repository.mongo.FunctionMongoRepository;
 import it.tommasofloro.resource_allocation_backend.service.FunctionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,13 +14,13 @@ import java.util.List;
 
 @Service
 public class FunctionServiceImpl implements FunctionService {
-    private final FunctionRepository functionRepository;
+    private final FunctionMongoRepository functionRepository;
     private final FunctionMapper functionMapper;
 
     private static final Logger log =
             LoggerFactory.getLogger(FunctionService.class);
 
-    public FunctionServiceImpl(FunctionRepository functionRepository, FunctionMapper functionMapper) {
+    public FunctionServiceImpl(FunctionMongoRepository functionRepository, FunctionMapper functionMapper) {
         this.functionRepository = functionRepository;
         this.functionMapper = functionMapper;
     }
@@ -41,7 +42,7 @@ public class FunctionServiceImpl implements FunctionService {
 
     @Override
     @LogExecution
-    public List<FunctionResponse> findByDirectionId(Long directionId) {
+    public List<FunctionResponse> findByDirectionId(String directionId) {
         //log.debug("Recupero delle funzioni associate a una direzione");
 
         List<FunctionResponse> functions = functionRepository.findByDirectionId(directionId)

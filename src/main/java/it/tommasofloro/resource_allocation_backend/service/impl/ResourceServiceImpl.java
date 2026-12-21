@@ -6,6 +6,8 @@ import it.tommasofloro.resource_allocation_backend.exception.FunctionNotFoundExc
 import it.tommasofloro.resource_allocation_backend.mapper.ResourceMapper;
 import it.tommasofloro.resource_allocation_backend.repository.FunctionRepository;
 import it.tommasofloro.resource_allocation_backend.repository.ResourceRepository;
+import it.tommasofloro.resource_allocation_backend.repository.mongo.FunctionMongoRepository;
+import it.tommasofloro.resource_allocation_backend.repository.mongo.ResourceMongoRepository;
 import it.tommasofloro.resource_allocation_backend.service.ResourceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,15 +18,16 @@ import java.util.List;
 @Service
 public class ResourceServiceImpl implements ResourceService {
 
-    private final ResourceRepository resourceRepository;
-    private final FunctionRepository functionRepository;
+    private final ResourceMongoRepository resourceRepository;
+    private final FunctionMongoRepository functionRepository;
     private final ResourceMapper resourceMapper;
 
     private static final Logger log =
             LoggerFactory.getLogger(ResourceServiceImpl.class);
 
-    public ResourceServiceImpl(ResourceRepository resourceRepository,
-                           FunctionRepository functionRepository,
+    public ResourceServiceImpl(
+            ResourceMongoRepository resourceRepository,
+                           FunctionMongoRepository functionRepository,
                            ResourceMapper resourceMapper) {
         this.resourceRepository = resourceRepository;
         this.functionRepository = functionRepository;
@@ -33,7 +36,7 @@ public class ResourceServiceImpl implements ResourceService {
 
     @Override
     @LogExecution
-    public List<ResourceResponse> findByFunctionId(Long functionId) {
+    public List<ResourceResponse> findByFunctionId(String functionId) {
 
         //log.debug("Avvio recupero risorse della funzione con id: {}",functionId);
 
@@ -41,7 +44,7 @@ public class ResourceServiceImpl implements ResourceService {
             throw new FunctionNotFoundException(functionId);
         }
 
-        List<ResourceResponse> responses = resourceRepository.findByFunction_id(functionId)
+        List<ResourceResponse> responses = resourceRepository.findByFunctionId(functionId)
                 .stream()
                 .map(resourceMapper::toResponse)
                 .toList();

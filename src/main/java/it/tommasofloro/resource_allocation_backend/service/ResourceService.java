@@ -5,5 +5,5 @@ import it.tommasofloro.resource_allocation_backend.dto.response.ResourceResponse
 import java.util.List;
 
 public interface ResourceService {
-    public List<ResourceResponse> findByFunctionId(Long functionId);
+    public List<ResourceResponse> findByFunctionId(String functionId);
 }

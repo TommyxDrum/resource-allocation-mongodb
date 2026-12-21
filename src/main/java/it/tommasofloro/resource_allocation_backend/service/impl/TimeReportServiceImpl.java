@@ -8,10 +8,10 @@ import it.tommasofloro.resource_allocation_backend.mapper.AllocationMapper;
 import it.tommasofloro.resource_allocation_backend.mapper.ResourceNoteMapper;
 import it.tommasofloro.resource_allocation_backend.mapper.TimeReportMapper;
 import it.tommasofloro.resource_allocation_backend.repository.*;
+import it.tommasofloro.resource_allocation_backend.repository.mongo.FunctionMongoRepository;
+import it.tommasofloro.resource_allocation_backend.repository.mongo.ResourceMongoRepository;
 import it.tommasofloro.resource_allocation_backend.security.FunctionAccess;
 import it.tommasofloro.resource_allocation_backend.service.TimeReportService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,9 +35,16 @@ public class TimeReportServiceImpl implements TimeReportService {
 
 
     public TimeReportServiceImpl(
-            TimeReportRepository timeReportRepository, TimeReportMapper timeReportMapper, FunctionRepository functionRepository,
-            ResourceRepository resourceRepository, AllocationRepository allocationRepository, ResourceNoteRepository resourceNoteRepository,
-            ResourceNoteMapper resourceNoteMapper, AllocationMapper allocationMapper, FunctionAccess functionAccess) {
+            TimeReportRepository timeReportRepository,
+            TimeReportMapper timeReportMapper,
+            FunctionRepository functionRepository,
+            ResourceRepository resourceRepository,
+            AllocationRepository allocationRepository,
+            ResourceNoteRepository resourceNoteRepository,
+            ResourceNoteMapper resourceNoteMapper,
+            AllocationMapper allocationMapper,
+            FunctionAccess functionAccess) {
+
         this.timeReportRepository = timeReportRepository;
         this.timeReportMapper = timeReportMapper;
         this.functionRepository = functionRepository;

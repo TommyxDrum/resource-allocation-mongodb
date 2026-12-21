@@ -29,16 +29,15 @@ public class FunctionController {
     }
 
     @GetMapping("/directions/{id}")
-    public List<FunctionResponse> findFunctionByDirectorId
-            (@PathVariable("id") Long directionId) {
+    public List<FunctionResponse> findFunctionsByDirectorId
+            (@PathVariable("id") String directionId) {
 
         return functionService.findByDirectionId(directionId);
     }
 
     @GetMapping("/{id}/resources")
     public List<ResourceResponse> findResourcesByFunctionId(
-            @PathVariable("id") Long functionId) {
+            @PathVariable("id") String functionId) {
         return resourceService.findByFunctionId(functionId);
     }
-
 }
